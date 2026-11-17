@@ -1,0 +1,7 @@
+name: SACDA OCR
+type: module
+description: Decides per item whether OCR runs and in which languages, from its metadata.
+core_version_requirement: ^11
+package: SACDA
+dependencies:
+  - islandora:islandora_text_extraction

@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Swaps Islandora's OCR action class for the metadata-aware one.
+ */
+
+use Drupal\sacda_ocr\Plugin\Action\MetadataOcrDerivative;
+
+/**
+ * Implements hook_action_info_alter().
+ *
+ * Every action built on generate_ocr_derivative (plain text and hOCR, images
+ * and PDFs) now skips items that carry no text and passes the item's
+ * languages to hypercube. Existing action config is unchanged.
+ */
+function sacda_ocr_action_info_alter(array &$definitions): void {
+  if (isset($definitions['generate_ocr_derivative'])) {
+    $definitions['generate_ocr_derivative']['class'] = MetadataOcrDerivative::class;
+  }
+}
